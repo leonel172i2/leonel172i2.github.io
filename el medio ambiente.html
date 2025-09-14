@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuidemos Nuestro Planeta - Medio Ambiente</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 0;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 30px 0;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            transform: translateY(50px);
+            opacity: 0;
+            animation: slideInUp 0.8s ease-out forwards;
+        }
+
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.4s; }
+        .section:nth-child(4) { animation-delay: 0.6s; }
+        .section:nth-child(5) { animation-delay: 0.8s; }
+
+        .section h2 {
+            color: #2c5530;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-icon {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .tip-card {
+            background: linear-gradient(135deg, #e8f5e8, #f1f8e9);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #4CAF50;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.2);
+        }
+
+        .tip-card h3 {
+            color: #2c5530;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(238, 90, 36, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .org-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        .org-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(76, 175, 80, 0.4);
+        }
+
+        .actions-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .action-item {
+            background: linear-gradient(135deg, #84fab0, #8fd3f4);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .action-item:hover {
+            transform: scale(1.05);
+        }
+
+        .action-emoji {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 25px;
+                margin: 20px 0;
+            }
+            
+            .section h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 Cuidemos Nuestro Planeta</h1>
+            <p>Juntos podemos hacer la diferencia para un futuro sostenible</p>
+        </header>
+
+        <!-- Sección 1: ¿Por qué es importante? -->
+        <section class="section">
+            <h2>
+                <span class="section-icon">🌱</span>
+                ¿Por qué es importante cuidar el medio ambiente?
+            </h2>
+            <p>El medio ambiente es nuestro hogar compartido, y su salud está directamente conectada con nuestro bienestar. Cada acción que tomamos, por pequeña que sea, tiene un impacto en el ecosistema global. La conservación ambiental no es solo una responsabilidad hacia las futuras generaciones, sino una necesidad urgente para mantener la biodiversidad, combatir el cambio climático y garantizar recursos naturales para todos.</p>
+            
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">1.5°C</span>
+                    <span>Aumento de temperatura global</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">8M</span>
+                    <span>Toneladas de plástico en océanos/año</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">30%</span>
+                    <span>Reducción de biodiversidad</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 2: Consejos prácticos -->
+        <section class="section">
+            <h2>
+                <span class="section-icon">💡</span>
+                Consejos prácticos para cuidar el planeta
+            </h2>
+            <p>Pequeños cambios en nuestros hábitos diarios pueden generar un gran impacto positivo. Aquí tienes consejos fáciles de implementar en tu vida cotidiana:</p>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h3>💧 Ahorra agua</h3>
+                    <p>Cierra el grifo mientras te lavas los dientes, toma duchas más cortas y repara las fugas inmediatamente. Puedes ahorrar hasta 200 litros por día.</p>
+                </div>
+                <div class="tip-card">
+                    <h3>⚡ Energía eficiente</h3>
+                    <p>Usa bombillas LED, desconecta aparatos en standby y aprovecha la luz natural. Reduce tu factura eléctrica hasta un 30%.</p>
+                </div>
+                <div class="tip-card">
+                    <h3>🚲 Transporte verde</h3>
+                    <p>Camina, usa bicicleta o transporte público. Para distancias cortas, evita el auto y reduce tu huella de carbono significativamente.</p>
+                </div>
+                <div class="tip-card">
+                    <h3>🌿 Consume consciente</h3>
+                    <p>Compra productos locales, reduce el uso de plásticos desechables y elige marcas comprometidas con la sostenibilidad.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 3: Acciones que puedes tomar -->
+        <section class="section">
+            <h2>
+                <span class="section-icon">🚀</span>
+                Acciones que puedes tomar hoy mismo
+            </h2>
+            <p>No esperes al mañana para comenzar a cuidar nuestro planeta. Estas son acciones concretas que puedes implementar desde hoy:</p>
+            
+            <div class="actions-list">
+                <div class="action-item">
+                    <span class="action-emoji">♻️</span>
+                    <strong>Recicla correctamente</strong>
+                    <p>Separa residuos y aprende qué se puede reciclar en tu zona</p>
+                </div>
+                <div class="action-item">
+                    <span class="action-emoji">🌳</span>
+                    <strong>Planta un árbol</strong>
+                    <p>Participa en reforestaciones locales o planta en tu jardín</p>
+                </div>
+                <div class="action-item">
+                    <span class="action-emoji">🛒</span>
+                    <strong>Bolsas reutilizables</strong>
+                    <p>Lleva siempre bolsas de tela al supermercado</p>
+                </div>
+                <div class="action-item">
+                    <span class="action-emoji">💰</span>
+                    <strong>Apoya empresas verdes</strong>
+                    <p>Elige productos de empresas responsables con el ambiente</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 4: El futuro que queremos -->
+        <section class="section">
+            <h2>
+                <span class="section-icon">🌈</span>
+                El futuro que queremos construir
+            </h2>
+            <p>Imaginemos un mundo donde las ciudades respiran aire puro, los océanos están libres de contaminación, y la energía renovable alimenta nuestros hogares. Este futuro es posible si actuamos ahora. La tecnología verde avanza rápidamente: paneles solares más eficientes, vehículos eléctricos asequibles, y sistemas de reciclaje innovadores están transformando nuestra relación con el planeta.</p>
+            
+            <p style="margin-top: 20px;">Cada persona que se suma a esta causa multiplica el impacto. Cuando cuidamos el medio ambiente, no solo protegemos la naturaleza, sino que también creamos empleos verdes, mejoramos la salud pública y construimos comunidades más resilientes. El cambio comienza contigo, con tu familia, con tu comunidad.</p>
+            
+            <div style="background: linear-gradient(135deg, #ffeaa7, #fdcb6e); padding: 25px; border-radius: 15px; margin-top: 30px; text-align: center;">
+                <h3 style="color: #2d3436; margin-bottom: 15px;">🎯 Meta Global</h3>
+                <p style="color: #2d3436; font-weight: bold;">Lograr la neutralidad de carbono para 2050 y proteger el 30% de la biodiversidad mundial</p>
+            </div>
+        </section>
+
+        <!-- Enlace a organización -->
+        <section class="section" style="text-align: center; background: linear-gradient(135deg, #a8edea, #fed6e3);">
+            <h2>
+                <span class="section-icon">🤝</span>
+                Únete a la causa
+            </h2>
+            <p>Conoce más sobre organizaciones que trabajan día a día por la conservación de nuestro planeta. Juntos podemos lograr un cambio real y duradero.</p>
+            
+            <a href="https://www.greenpeace.org/international/" target="_blank" class="org-link">
+                🌍 Visitar Greenpeace Internacional
+            </a>
+            
+            <p style="margin-top: 20px; font-size: 0.9rem; color: #666;">
+                Greenpeace es una organización global independiente que actúa para cambiar actitudes y comportamientos, proteger y conservar el medio ambiente y promover la paz.
+            </p>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 - Cuidemos Nuestro Planeta. Juntos por un futuro sostenible 🌱</p>
+        </footer>
+    </div>
+
+    <script>
+        // Animación suave al hacer scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    section.style.transform = 'translateY(0)';
+                    section.style.opacity = '1';
+                }
+            });
+        });
+
+        // Efecto hover en las tarjetas de consejos
+        document.querySelectorAll('.tip-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.background = 'linear-gradient(135deg, #c8e6c9, #dcedc1)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.background = 'linear-gradient(135deg, #e8f5e8, #f1f8e9)';
+            });
+        });
+
+        // Efecto click en acciones
+        document.querySelectorAll('.action-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1.05)';
+                }, 150);
+            });
+        });
+
+        // Animación del enlace de organización
+        document.querySelector('.org-link').addEventListener('mouseenter', function() {
+            this.innerHTML = '🌍 ¡Descubre Greenpeace! 🚀';
+        });
+
+        document.querySelector('.org-link').addEventListener('mouseleave', function() {
+            this.innerHTML = '🌍 Visitar Greenpeace Internacional';
+        });
+    </script>
+</body>
+</html>
